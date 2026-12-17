@@ -6,7 +6,6 @@ on:
       - lesson-2
 jobs:
   deploy:
-    needs: [unit_test]
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -20,7 +19,7 @@ jobs:
         run: zip -r deploy.zip . -x '*.git*'
       - name: '**PLACEHOLDER** Deploy to Elastic Beanstalk'
         run: echo Placeholder for Deployment
-    
+    needs: [unit_test]
     unit_test:
     runs-on: ubuntu-latest
     steps:
